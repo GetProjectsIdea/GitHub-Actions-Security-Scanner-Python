@@ -59,6 +59,14 @@ Sample output (shortened):
 FINDINGS 26 finding(s): 7 critical, 6 high, 7 medium, 6 low
 ```
 
+## Screenshots
+
+![ghascan demo output](docs/screenshots/cli-terminal.webp)
+
+![Secure example, SARIF report and baseline alert](docs/screenshots/sarif-baseline.webp)
+
+![Architecture](docs/screenshots/architecture.webp)
+
 ## Rules
 
 | ID | Severity | Rule |
