@@ -1,0 +1,10 @@
+name: fixture
+on:
+  issue_comment:
+permissions:
+  contents: read
+jobs:
+  main:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo '${{ github.event.comment.body }}' | grep deploy

@@ -1,0 +1,23 @@
+# INSECURE TRAINING EXAMPLE: supply-chain and runner hygiene problems.
+name: Release
+on:
+  pull_request:
+  workflow_dispatch:
+env:
+  ACTIONS_ALLOW_UNSECURE_COMMANDS: true
+jobs:
+  package:
+    runs-on: [self-hosted, linux]
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+      - uses: example-org/deploy-action@main
+      - uses: docker://alpine:latest
+      - name: Install tool
+        run: curl -sSL https://tools.example.invalid/install.sh | bash
+  shared:
+    uses: example-org/shared-workflows/.github/workflows/publish.yml@v2
+    secrets: inherit

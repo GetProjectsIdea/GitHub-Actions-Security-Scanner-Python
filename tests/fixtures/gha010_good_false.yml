@@ -1,0 +1,13 @@
+name: fixture
+on:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+env:
+  ACTIONS_ALLOW_UNSECURE_COMMANDS: false
+jobs:
+  main:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo hi

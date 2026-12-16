@@ -1,0 +1,15 @@
+name: fixture
+on:
+  workflow_run:
+    workflows: [CI]
+    types: [completed]
+permissions:
+  contents: read
+jobs:
+  main:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: pr
+      - run: echo "PR=$(cat pr.txt)" >> $GITHUB_ENV

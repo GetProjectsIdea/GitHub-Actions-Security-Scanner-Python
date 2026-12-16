@@ -1,0 +1,21 @@
+# INSECURE TRAINING EXAMPLE: a "pwn request".
+name: PR build with secrets
+on:
+  pull_request_target:
+    types: [opened, synchronize]
+permissions: write-all
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+      - uses: example-org/changed-files-action@v45
+        id: changed
+      - name: Install and test the pull request code
+        run: |
+          npm ci
+          npm test
+        env:
+          NPM_TOKEN: ${{ secrets.NPM_TOKEN }}

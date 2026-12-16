@@ -1,0 +1,11 @@
+name: fixture
+on:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  main:
+    runs-on: ubuntu-latest
+    steps:
+      - run: curl -sSLo tool.tgz https://downloads.example.invalid/tool.tgz && sha256sum -c tool.sha256

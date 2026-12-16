@@ -1,0 +1,7 @@
+name: fixture
+on: push
+permissions:
+  contents: read
+jobs:
+  call:
+    uses: example-org/workflows/.github/workflows/build.yml@v1

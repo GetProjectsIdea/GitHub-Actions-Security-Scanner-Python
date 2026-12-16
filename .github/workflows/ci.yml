@@ -1,0 +1,41 @@
+name: CI
+on:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  test:
+    name: pytest (Python ${{ matrix.python-version }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.10", "3.11", "3.12", "3.13"]
+    steps:
+      # Every action is pinned to a full commit SHA, exactly what ghascan asks for.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: Install
+        run: python -m pip install -e ".[dev]"
+      - name: Lint
+        run: ruff check src tests
+      - name: Tests
+        run: python -m pytest -vv
+      - name: Scan this repository with ghascan (must be clean)
+        run: ghascan scan . --exclude 'tests/fixtures/*' --fail-on low
+      - name: Smoke test the CLI
+        run: |
+          ghascan --version
+          ghascan rules
+          ghascan demo --dir out/demo --color never
+          ghascan scan out/demo --fail-on high || test $? -eq 1
+          ghascan scan out/demo -f sarif -o out/demo.sarif --fail-on none
+          python -c "import json; d=json.load(open('out/demo.sarif')); assert len(d['runs'][0]['results']) == 26, d"
+          ghascan scan out/demo --write-baseline out/baseline.json
+          ghascan scan out/demo --baseline out/baseline.json --fail-on low

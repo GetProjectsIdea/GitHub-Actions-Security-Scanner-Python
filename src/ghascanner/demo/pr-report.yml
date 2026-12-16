@@ -1,0 +1,21 @@
+# INSECURE TRAINING EXAMPLE: environment injection through an artifact.
+name: PR report
+on:
+  workflow_run:
+    workflows: ["CI"]
+    types: [completed]
+permissions:
+  contents: read
+  pull-requests: write
+jobs:
+  report:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
+        with:
+          name: pr-info
+          run-id: ${{ github.event.workflow_run.id }}
+      - name: Load PR number
+        run: echo "PR_NUMBER=$(cat pr.txt)" >> "$GITHUB_ENV"
+      - name: Show branch
+        run: echo "Branch ${{ github.event.workflow_run.head_branch }}"

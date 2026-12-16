@@ -1,0 +1,14 @@
+name: fixture
+on:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  main:
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          curl -fsSLo i.sh https://get.example.invalid/v1.2.3/i.sh
+          echo "abc  i.sh" | sha256sum -c
+          bash i.sh

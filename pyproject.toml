@@ -1,0 +1,47 @@
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ghascan-getprojects"
+version = "1.0.0"
+description = "GitHub Actions security scanner in Python: detect pwn requests, script injection, unpinned actions, broad GITHUB_TOKEN permissions and secret-stealing workflow steps. Text, JSON, SARIF and GitHub annotations."
+readme = "README.md"
+requires-python = ">=3.10"
+license = "MIT"
+authors = [{ name = "Pardeep Patel" }]
+keywords = ["github-actions", "security", "ci-cd", "supply-chain", "sarif", "devsecops", "scanner", "workflow"]
+classifiers = [
+  "Programming Language :: Python :: 3",
+  "Topic :: Security",
+  "Environment :: Console",
+]
+dependencies = ["PyYAML>=6.0"]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "jsonschema>=4.20", "ruff>=0.6"]
+
+[project.scripts]
+ghascan = "ghascanner.cli:main"
+
+[project.urls]
+Homepage = "https://getprojects.org/github-actions-security-scanner-python/"
+Source = "https://github.com/GetProjectsIdea/GitHub-Actions-Security-Scanner-Python"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+ghascanner = ["demo/*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+
+[tool.ruff]
+line-length = 140
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "B", "UP"]
+ignore = ["E731"]

@@ -1,0 +1,223 @@
+{
+ "action_bad_composite/action.yml": [
+  "GHA002",
+  "GHA003"
+ ],
+ "action_docker/action.yml": [],
+ "action_good_composite/action.yml": [],
+ "gha001_bad_git_fetch_pull.yml": [
+  "GHA001",
+  "GHA014"
+ ],
+ "gha001_bad_issue_comment_gh_pr_checkout.yml": [
+  "GHA001"
+ ],
+ "gha001_bad_prt_head_ref_repo.yml": [
+  "GHA001",
+  "GHA014"
+ ],
+ "gha001_bad_prt_head_sha.yml": [
+  "GHA001",
+  "GHA014"
+ ],
+ "gha001_bad_prt_merge_ref.yml": [
+  "GHA001",
+  "GHA014"
+ ],
+ "gha001_bad_workflow_run_head_sha.yml": [
+  "GHA001",
+  "GHA014"
+ ],
+ "gha001_good_prt_default_checkout.yml": [
+  "GHA014"
+ ],
+ "gha001_good_pull_request_head.yml": [],
+ "gha001_medium_checkout_only.yml": [
+  "GHA001",
+  "GHA014"
+ ],
+ "gha002_bad_bracket_syntax.yml": [
+  "GHA002"
+ ],
+ "gha002_bad_comment_body.yml": [
+  "GHA002"
+ ],
+ "gha002_bad_commit_message.yml": [
+  "GHA002"
+ ],
+ "gha002_bad_commits_index_author.yml": [
+  "GHA002"
+ ],
+ "gha002_bad_discussion_title.yml": [
+  "GHA002"
+ ],
+ "gha002_bad_github_script.yml": [
+  "GHA002"
+ ],
+ "gha002_bad_head_ref.yml": [
+  "GHA002"
+ ],
+ "gha002_bad_issue_title.yml": [
+  "GHA002"
+ ],
+ "gha002_bad_pr_body_pull_request.yml": [
+  "GHA002"
+ ],
+ "gha002_bad_tojson_event.yml": [
+  "GHA002"
+ ],
+ "gha002_good_env_var.yml": [],
+ "gha002_good_if_condition.yml": [],
+ "gha002_good_issue_number.yml": [],
+ "gha002_good_with_input.yml": [],
+ "gha003_bad_branch.yml": [
+  "GHA003"
+ ],
+ "gha003_bad_docker_tag.yml": [
+  "GHA003"
+ ],
+ "gha003_bad_github_owned_tag.yml": [
+  "GHA003"
+ ],
+ "gha003_bad_no_ref.yml": [
+  "GHA003"
+ ],
+ "gha003_bad_reusable_tag.yml": [
+  "GHA003"
+ ],
+ "gha003_bad_short_sha.yml": [
+  "GHA003"
+ ],
+ "gha003_bad_third_party_tag.yml": [
+  "GHA003"
+ ],
+ "gha003_good_docker_digest.yml": [],
+ "gha003_good_full_sha.yml": [],
+ "gha003_good_local_action.yml": [],
+ "gha003_good_local_reusable.yml": [],
+ "gha004_bad_job_write_all.yml": [
+  "GHA004"
+ ],
+ "gha004_bad_missing.yml": [
+  "GHA004"
+ ],
+ "gha004_bad_write_all.yml": [
+  "GHA004"
+ ],
+ "gha004_good_empty.yml": [],
+ "gha004_good_job_level.yml": [],
+ "gha004_good_read_all.yml": [],
+ "gha005_bad_echo_secret.yml": [
+  "GHA005"
+ ],
+ "gha005_bad_printf_secret.yml": [
+  "GHA005"
+ ],
+ "gha005_bad_tojson_env.yml": [
+  "GHA005"
+ ],
+ "gha005_bad_tojson_run.yml": [
+  "GHA005"
+ ],
+ "gha005_good_env_secret.yml": [],
+ "gha005_good_password_stdin.yml": [],
+ "gha006_bad_artifact_dump.yml": [
+  "GHA006"
+ ],
+ "gha006_bad_capture_host.yml": [
+  "GHA006"
+ ],
+ "gha006_bad_env_curl.yml": [
+  "GHA006"
+ ],
+ "gha006_bad_github_script_fetch.yml": [
+  "GHA006"
+ ],
+ "gha006_bad_oidc_token.yml": [
+  "GHA006"
+ ],
+ "gha006_bad_printenv_base64.yml": [
+  "GHA006"
+ ],
+ "gha006_bad_proc_mem.yml": [
+  "GHA006"
+ ],
+ "gha006_bad_tunnel_host.yml": [
+  "GHA006"
+ ],
+ "gha006_good_curl_download.yml": [],
+ "gha006_good_env_prefix_command.yml": [],
+ "gha006_good_github_api.yml": [],
+ "gha006_medium_token_to_unknown_host.yml": [
+  "GHA006"
+ ],
+ "gha007_bad_default.yml": [
+  "GHA007"
+ ],
+ "gha007_bad_true.yml": [
+  "GHA007"
+ ],
+ "gha007_good_false.yml": [],
+ "gha008_bad_group_labels.yml": [
+  "GHA008"
+ ],
+ "gha008_bad_pr_self_hosted.yml": [
+  "GHA008"
+ ],
+ "gha008_good_push_self_hosted.yml": [],
+ "gha009_bad_inherit_external.yml": [
+  "GHA009"
+ ],
+ "gha009_good_inherit_local.yml": [],
+ "gha009_good_named.yml": [],
+ "gha010_bad_step_env_string.yml": [
+  "GHA010"
+ ],
+ "gha010_bad_workflow_env.yml": [
+  "GHA010"
+ ],
+ "gha010_good_false.yml": [],
+ "gha011_bad_artifact_to_env.yml": [
+  "GHA011",
+  "GHA014"
+ ],
+ "gha011_bad_path_prt.yml": [
+  "GHA011",
+  "GHA014"
+ ],
+ "gha011_good_push_dynamic.yml": [],
+ "gha011_good_static_value.yml": [
+  "GHA014"
+ ],
+ "gha013_bad_curl_bash.yml": [
+  "GHA013"
+ ],
+ "gha013_bad_process_substitution.yml": [
+  "GHA013"
+ ],
+ "gha013_bad_wget_sh.yml": [
+  "GHA013"
+ ],
+ "gha013_good_verified.yml": [],
+ "gha014_bad_workflow_run_only.yml": [
+  "GHA014"
+ ],
+ "yaml_anchor_alias.yml": [
+  "GHA003"
+ ],
+ "yaml_empty.yml": [
+  "GHA000"
+ ],
+ "yaml_invalid.yml": [
+  "GHA000"
+ ],
+ "yaml_no_jobs.yml": [
+  "GHA000"
+ ],
+ "yaml_on_list_form.yml": [
+  "GHA002"
+ ],
+ "yaml_quoted_on.yml": [],
+ "yaml_suppressed_inline.yml": [],
+ "yaml_suppressed_line_above.yml": []
+}

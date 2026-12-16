@@ -1,0 +1,8 @@
+name: fixture
+on: push
+permissions:
+  contents: read
+jobs:
+  call:
+    uses: example-org/workflows/.github/workflows/build.yml@0123456789abcdef0123456789abcdef01234567
+    secrets: inherit

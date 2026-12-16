@@ -1,0 +1,11 @@
+name: fixture
+on:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  main:
+    runs-on: ubuntu-latest
+    steps:
+      - run: curl -fsSL https://get.example.invalid/install.sh | sudo bash

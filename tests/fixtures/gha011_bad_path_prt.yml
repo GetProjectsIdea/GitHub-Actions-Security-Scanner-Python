@@ -1,0 +1,13 @@
+name: fixture
+on:
+  pull_request_target:
+    types: [opened, synchronize]
+permissions:
+  contents: read
+jobs:
+  main:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "$TOOL_DIR" >> "$GITHUB_PATH"
+        env:
+          TOOL_DIR: /opt/tool

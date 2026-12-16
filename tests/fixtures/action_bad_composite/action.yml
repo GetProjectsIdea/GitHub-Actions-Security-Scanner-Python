@@ -1,0 +1,8 @@
+name: Comp
+description: test
+runs:
+  using: composite
+  steps:
+    - uses: example-org/helper@v1
+    - run: echo "${{ github.event.pull_request.title }}"
+      shell: bash

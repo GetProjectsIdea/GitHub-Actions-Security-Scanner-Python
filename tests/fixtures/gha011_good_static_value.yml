@@ -1,0 +1,11 @@
+name: fixture
+on:
+  pull_request_target:
+    types: [opened, synchronize]
+permissions:
+  contents: read
+jobs:
+  main:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "MODE=label" >> "$GITHUB_ENV"

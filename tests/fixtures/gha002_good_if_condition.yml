@@ -1,0 +1,11 @@
+name: fixture
+on:
+  issue_comment:
+permissions:
+  contents: read
+jobs:
+  main:
+    runs-on: ubuntu-latest
+    steps:
+      - if: contains(github.event.comment.body, '/deploy')
+        run: echo deploy
