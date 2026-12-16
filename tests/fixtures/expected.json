@@ -133,6 +133,9 @@
  "gha006_bad_github_script_fetch.yml": [
   "GHA006"
  ],
+ "gha006_bad_hex_to_log.yml": [
+  "GHA006"
+ ],
  "gha006_bad_oidc_token.yml": [
   "GHA006"
  ],
@@ -140,6 +143,13 @@
   "GHA006"
  ],
  "gha006_bad_proc_mem.yml": [
+  "GHA006"
+ ],
+ "gha006_bad_process_env_fetch.yml": [
+  "GHA006"
+ ],
+ "gha006_bad_publicly_described_probe.yml": [
+  "GHA005",
   "GHA006"
  ],
  "gha006_bad_tunnel_host.yml": [

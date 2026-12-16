@@ -118,11 +118,12 @@ FETCH_PR = re.compile(r"\bgh\s+pr\s+checkout\b|\bgit\s+fetch\b[^\n]*\bpull/|\bgi
 PRINT_CMD = re.compile(r"\b(echo|printf|print|cat|Write-Host|Write-Output|console\.log|puts)\b", re.I)
 NET = re.compile(r"\b(curl|wget|nc|ncat|netcat|socat|Invoke-WebRequest|Invoke-RestMethod|iwr|irm)\b|"
                  r"requests\.(post|put|get)\(|urllib\.request|https?\.request\(|fetch\(", re.I)
-ENCODE = re.compile(r"\b(base64|xxd|openssl\s+enc|gzip\s*-c)\b", re.I)
+ENCODE = re.compile(r"\b(base64|xxd|hexdump|openssl\s+enc|gzip\s*-c)\b", re.I)
 ENV_DUMP = re.compile(
     r"\bprintenv\b|(^|[|;&(`]\s*|\$\()\s*env\s*($|[|>;)`])|\bset\s*\|\s*base64|/proc/[^\s'\"]*/(environ|mem|maps)\b|"
     r"Runner\.Worker|ACTIONS_ID_TOKEN_REQUEST_(TOKEN|URL)|ACTIONS_RUNTIME_TOKEN|to_?json\(\s*secrets\s*\)|"
-    r"\bcat\s+[^\n|]*\.git/config|\bgit\s+config\s+[^\n]*--get-all\s+http\.",
+    r"\bcat\s+[^\n|]*\.git/config|\bgit\s+config\s+[^\n]*--get-all\s+http\.|"
+    r"os\.environ\.items\(\)|dict\(\s*os\.environ\s*\)|json\.dumps\(\s*(dict\()?os\.environ|JSON\.stringify\(\s*process\.env\s*\)",
     re.I | re.M,
 )
 EXFIL_HOSTS = re.compile(

@@ -116,11 +116,11 @@ Security tab. This repository's own [CI](.github/workflows/ci.yml) runs `ghascan
 ## Tests
 
 ```bash
-python -m pytest -v      # 263 tests, offline, under a second
+python -m pytest -v      # 266 tests, offline, under a second
 ruff check src tests
 ```
 
-The tests cover 90 bad/good workflow fixtures (at least one per rule), YAML edge cases (`on:` parsing, anchors,
+The tests cover 93 bad/good workflow fixtures (at least one per rule), YAML edge cases (`on:` parsing, anchors,
 merge keys, tabs, unsafe tags), expression parsing, line numbers, baselines, every output format, SARIF schema
 validation and the CLI.
 

